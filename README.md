@@ -42,6 +42,10 @@ The app has no third-party package dependencies. A release can be published as a
 dotnet build
 ```
 
+## Download a GitHub build
+
+Open the repository's **Actions** tab, choose the latest **Windows Build** run, and download the `AppStethoscope-win-x64` artifact. The artifact contains a self-contained Windows 11 build.
+
 ## Run
 
 ```powershell
