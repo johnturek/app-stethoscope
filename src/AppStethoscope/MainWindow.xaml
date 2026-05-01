@@ -27,7 +27,10 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <DockPanel Grid.Row="0" LastChildFill="True">
+            <DockPanel Grid.Row="0"
+                       LastChildFill="True"
+                       Cursor="SizeAll"
+                       MouseLeftButtonDown="OnHeaderMouseLeftButtonDown">
                 <TextBlock Text="AS"
                            FontSize="28"
                            Margin="0,0,10,0"
@@ -41,7 +44,7 @@
                     <TextBlock x:Name="SubtitleText"
                                Foreground="#FF94A3B8"
                                FontSize="12"
-                               Text="Press Ctrl+Shift+Space over any app." />
+                               Text="Press Ctrl+Shift+Space over any app. Drag this header to move." />
                 </StackPanel>
             </DockPanel>
 

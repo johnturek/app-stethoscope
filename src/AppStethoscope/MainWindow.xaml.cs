@@ -56,8 +56,41 @@ public partial class MainWindow : Window
             Show();
         }
 
+        UpdateLayout();
+        KeepInsideWorkArea();
         Activate();
         Keyboard.Focus(this);
+    }
+
+    private void KeepInsideWorkArea()
+    {
+        var workArea = SystemParameters.WorkArea;
+        const double margin = 12;
+
+        MaxHeight = Math.Max(240, workArea.Height - margin * 2);
+
+        var width = ActualWidth > 0 ? ActualWidth : Width;
+        var height = ActualHeight > 0 ? ActualHeight : MinHeight;
+
+        if (double.IsNaN(Left) || Left < workArea.Left + margin)
+        {
+            Left = workArea.Left + margin;
+        }
+
+        if (double.IsNaN(Top) || Top < workArea.Top + margin)
+        {
+            Top = workArea.Top + margin;
+        }
+
+        if (Left + width > workArea.Right - margin)
+        {
+            Left = Math.Max(workArea.Left + margin, workArea.Right - width - margin);
+        }
+
+        if (Top + height > workArea.Bottom - margin)
+        {
+            Top = Math.Max(workArea.Top + margin, workArea.Bottom - height - margin);
+        }
     }
 
     private void OnCopyClicked(object sender, RoutedEventArgs e)
@@ -70,6 +103,23 @@ public partial class MainWindow : Window
     }
 
     private void OnCloseClicked(object sender, RoutedEventArgs e) => Hide();
+
+    private void OnHeaderMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState != MouseButtonState.Pressed)
+        {
+            return;
+        }
+
+        try
+        {
+            DragMove();
+        }
+        finally
+        {
+            KeepInsideWorkArea();
+        }
+    }
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
