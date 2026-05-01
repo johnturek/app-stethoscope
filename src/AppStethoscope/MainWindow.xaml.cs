@@ -1,6 +1,10 @@
 using System.Windows;
+using System.ComponentModel;
 using System.Windows.Input;
 using AppStethoscope.Core;
+using WpfApplication = System.Windows.Application;
+using WpfClipboard = System.Windows.Clipboard;
+using WpfKeyEventArgs = System.Windows.Input.KeyEventArgs;
 
 namespace AppStethoscope;
 
@@ -97,7 +101,7 @@ public partial class MainWindow : Window
     {
         if (_currentReport is not null)
         {
-            Clipboard.SetText(_currentReport.ToMarkdown());
+            WpfClipboard.SetText(_currentReport.ToMarkdown());
             FooterText.Text = "Copied diagnostics to clipboard.";
         }
     }
@@ -121,7 +125,7 @@ public partial class MainWindow : Window
         }
     }
 
-    protected override void OnKeyDown(KeyEventArgs e)
+    protected override void OnKeyDown(WpfKeyEventArgs e)
     {
         if (e.Key == Key.Escape)
         {
@@ -130,5 +134,28 @@ public partial class MainWindow : Window
         }
 
         base.OnKeyDown(e);
+    }
+
+    protected override void OnStateChanged(EventArgs e)
+    {
+        if (WindowState == WindowState.Minimized)
+        {
+            Hide();
+            WindowState = WindowState.Normal;
+        }
+
+        base.OnStateChanged(e);
+    }
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        if (WpfApplication.Current is App { IsExiting: false })
+        {
+            e.Cancel = true;
+            Hide();
+            return;
+        }
+
+        base.OnClosing(e);
     }
 }

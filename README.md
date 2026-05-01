@@ -12,6 +12,8 @@ App Stethoscope is a tiny Windows 11 utility that explains the foreground app's 
 4. A small overlay explains what it saw and shows the evidence.
 5. Click **Copy** to copy a markdown diagnostic report.
 
+The app lives in the Windows tray. Right-click the tray icon for **About App Stethoscope**, **Hide overlay**, and **Exit**. The overlay is hidden by default and only appears after the keyboard shortcut.
+
 ## Design goals
 
 - No third-party runtime libraries or NuGet packages.
@@ -28,6 +30,7 @@ App Stethoscope is a tiny Windows 11 utility that explains the foreground app's 
 - Disk read/write approximation via `GetProcessIoCounters`.
 - TCP connections via standard Windows `netstat.exe`.
 - Sleep blockers via standard Windows `powercfg.exe /requests`.
+- Tray icon and right-click menu via built-in Windows Forms `NotifyIcon`.
 
 ## Requirements
 
