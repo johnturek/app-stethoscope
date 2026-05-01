@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AppStethoscope.Core/AppStethoscope.Core.csproj" />
+    <Project Path="src/AppStethoscope/AppStethoscope.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AppStethoscope.Tests/AppStethoscope.Tests.csproj" />
+  </Folder>
+</Solution>
